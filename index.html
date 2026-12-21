@@ -3,119 +3,165 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Revendre son or : comparateur et impôts</title>
 <meta name="description" content="Comparateur de pièces d’or et de lingotins, simulateur d’impôt à la revente (taxe forfaitaire ou plus-values), suivi de son coffre et calcul de la zakât.">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07130f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0f0d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<style>
-@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2")}
-:root{--bg:#eef0ec;--card:#fff;--ink:#0d201a;--soft:#53665e;--line:#d3dad3;--gold:#80600a;--bar:#e8b83a;--good:#14703f;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#07130f;--card:#10201a;--ink:#f2f0e6;--soft:#9fb3a9;--line:#24392f;--gold:#f1c75b;--good:#6fd39b;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#07130f;--card:#10201a;--ink:#f2f0e6;--soft:#9fb3a9;--line:#24392f;--gold:#f1c75b;--good:#6fd39b;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -5%,#e8b83a30,transparent),var(--bg);background-attachment:fixed}
-main{max-width:1100px;margin:auto;padding:20px 16px 40px}
-h1,h2,.spot b,.res strong{font-family:Fraunces,Georgia,serif;line-height:1.2}
-h1{font-size:clamp(2.6rem,9vw,5.2rem);letter-spacing:-.02em;margin:28px 0 8px}h2{font-size:1.7rem;margin:56px 0 10px}
-header{display:flex;justify-content:flex-end}#theme{border-radius:99px;padding:8px 18px}
-.spot{border-radius:6px 32px 6px 6px;color:#2b1d00;background:linear-gradient(115deg,#a97a16,#f7da7c 30%,#d9a62e 55%,#fbe8a6 75%,#b98a20);box-shadow:0 24px 50px -24px #a97a16;padding:clamp(18px,4vw,36px);margin-top:18px}
-.spot b{color:#2b1d00;font-size:clamp(2.8rem,11vw,6rem);line-height:1.1;display:block}.spot label,.spot small{color:#2b1d00}
-.spot input,.spot button{background:#fffaf0;color:#2b1d00;border:0}
-input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;max-width:100%;min-height:44px}
-button{cursor:pointer;font-weight:700}
-.scroll{overflow-x:auto}
-.scroll,.form,.res>div{background:var(--card);border-radius:16px;box-shadow:0 14px 34px -26px #000}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
-th{font-size:.85rem;color:var(--soft)}tbody tr:hover td{color:var(--gold)}
-th .tri{all:unset;cursor:pointer;font-weight:700}th .tri::after{content:" ↕";opacity:.4}
-th[aria-sort=ascending] .tri::after{content:" ↑";opacity:1}th[aria-sort=descending] .tri::after{content:" ↓";opacity:1}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;padding:18px}
-label{display:grid;gap:4px;font-size:.9rem;color:var(--soft)}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
-.res>div{border:2px solid var(--line);padding:22px}
-.res strong{display:block;font-size:2.3rem}.res .best{border-color:var(--good);background:linear-gradient(160deg,#e8b83a2e,var(--card) 70%)}
-.best em{color:var(--good);font-weight:700;font-style:normal}
-small,.note{color:var(--soft)}a{color:var(--gold)}
-:focus-visible,th .tri:focus-visible{outline:3px solid #d9a62e;outline-offset:2px}
-#chart svg circle{cursor:help}
-</style></head><body><main><header><button id="theme" type="button">Mode clair / sombre</button></header>
-<nav style="display:flex;flex-wrap:wrap;gap:14px"><a href="#simu">Simulateur</a><a href="#coffre">Mon coffre</a><a href="#zakat">Zakât</a><a href="#vendre">Quoi vendre</a><a href="#offres">Offres</a><a href="#bijoux">Bijoux</a><a href="#liste">Checklist</a><a href="#graph">Graphique</a><a href="#donnees">Mes données</a></nav>
-<h1>Revendre son or</h1>
-<p>Comparez les pièces et les lingotins, puis calculez ce qu’il vous reste après impôts (résident fiscal français).</p>
-<div class="spot">Cours de l’or fin, par gramme<b id="spotTxt"></b><small id="stamp">Relevé du 21/12/2026 à 05:25 (Monnaies d’Or)</small>
-<p><label>Cours utilisé (€/g), modifiable<input id="spot" type="number" step="0.01" min="1" value="109.99"></label></p>
-<button id="maj" hidden>Reprendre le cours en direct</button> <small id="msg"></small></div>
+</head><body>
 
-<h2>Comparatif des pièces et lingotins</h2>
-<p class="note">Tarifs d’un seul négociant (Monnaies d’Or, Paris) relevés le <span id="dateTarifs"></span>. Les primes évoluent : vérifiez-les auprès du négociant avant d’acheter ou de vendre. Si le cours change, les prix sont estimés en proportion. Touchez un titre de colonne pour trier.</p>
-<select id="type" aria-label="Type"><option value="">Pièces et lingots</option><option value="P">Pièces</option><option value="L">Lingots et lingotins</option></select>
-<div class="scroll"><table><thead id="thComp"><tr><th>Produit</th><th>Or fin (g)</th><th>Achat</th><th>Rachat</th><th>Prime à l’achat</th><th>Écart achat-rachat</th></tr></thead><tbody id="tb"></tbody></table></div>
-<p class="note">L’écart est la perte immédiate si vous revendez le jour même, hors impôts : plus il est faible, mieux c’est.</p>
+<header class="barre">
+  <div class="barre-haut">
+    <a class="marque" href="#cours"><img src="icon-192.png" alt=""><span>Revendre son or</span></a>
+    <a class="pastille" href="#cours" id="spotPill" title="Cours de l’or fin">…</a>
+    <button id="theme" class="rond" type="button" aria-label="Changer de thème clair ou sombre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+  </div>
+  <nav class="onglets" aria-label="Rubriques">
+    <a href="#cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Cours</a>
+    <a href="#simulateur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>Simulateur</a>
+    <a href="#coffre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M7 20v1M17 20v1"/></svg>Mon coffre</a>
+    <a href="#zakat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>Zakât</a>
+    <a href="#offres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M17 15l2 2 3-4"/></svg>Vendre</a>
+    <a href="#bijoux"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/></svg>Bijoux</a>
+    <a href="#marche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4v16h16"/><path d="M8 14l3-3 3 2 5-6"/></svg>Historique</a>
+    <a href="#infos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>Infos et données</a>
+  </nav>
+</header>
 
-<h2 id="simu">Simulateur d’impôt à la revente</h2>
-<div class="form">
-<label>Produit<select id="prod"></select></label>
-<label>Quantité<input id="qte" type="number" min="1" value="10"></label>
-<label>Prix de revente total (€)<input id="vente" type="number" min="0"></label>
-<label>Prix d’achat total, frais inclus (€)<input id="achat" type="number" min="0" value="4000"></label>
-<label>Années complètes de détention<input id="ans" type="number" min="0" value="5"></label>
-<label>Facture ou justificatif nominatif<select id="fac"><option value="1">Oui</option><option value="0">Non</option></select></label>
-</div>
-<p class="note" id="venteNote"></p>
-<div class="res" id="res" aria-live="polite"></div>
+<main>
 
-<h2>Quand vendre ?</h2>
-<p>Deux choses comptent : le cours (ce que vous touchez) et la durée de possession (ce que l’impôt vous prend). Les résultats ci-dessous reprennent le produit, la quantité, le prix d’achat et le justificatif saisis dans le simulateur.</p>
-<div class="res" id="seuil" aria-live="polite"></div>
-<h2>Net selon le cours et les années</h2>
-<p class="note">Montant qu’il vous reste après impôt, avec le régime le plus favorable. En vert : vous récupérez au moins votre mise.</p>
-<div class="scroll"><table><thead><tr><th>Cours de l’or</th><th>2 ans</th><th>5 ans</th><th>10 ans</th><th>16 ans</th><th>22 ans</th></tr></thead><tbody id="mat"></tbody></table></div>
-<h2>Quel régime choisir avec une facture ?</h2>
-<div class="scroll"><table><thead><tr><th>Possession</th><th>Plus-values plus avantageux si le prix de revente dépasse l’achat de moins de</th></tr></thead><tbody id="regimes"></tbody></table></div>
-<p class="note">Au-delà du pourcentage indiqué, la taxe forfaitaire coûte moins cher. Personne ne peut prévoir le cours de l’or : ces tableaux montrent des hypothèses, pas des prévisions.</p>
+<!-- ===================== COURS ===================== -->
+<section class="vue" id="cours" data-titre="Cours et comparatif">
+  <div class="intro"><span class="kicker">Or d’investissement</span><h1>Revendre son or</h1>
+  <p>Comparez les pièces et les lingotins, puis calculez ce qu’il vous reste après impôts (résident fiscal français).</p></div>
+  <div class="spot">
+    <div>
+      <span class="kicker">Cours de l’or fin, par gramme</span>
+      <b class="big" id="spotTxt"></b>
+      <small id="stamp">Relevé du 21/12/2026 à 05:25 (Monnaies d’Or)</small>
+      <div class="outils" style="margin-top:14px">
+        <label style="flex:1;min-width:180px">Cours utilisé (€/g), modifiable<input id="spot" type="number" step="0.01" min="1" value="109.99"></label>
+        <button id="maj" hidden>Reprendre le cours en direct</button>
+      </div>
+      <small id="msg"></small>
+    </div>
+    <div class="chiffres">
+      <div>Une once (31,1 g)<b id="kOnce"></b></div>
+      <div>Nisab de la zakât (85 g)<b id="kNisab"></b></div>
+    </div>
+  </div>
 
-<h2 id="coffre">Mon coffre</h2>
-<p class="note">Vos achats restent uniquement sur cet appareil. Pensez à télécharger une sauvegarde.</p>
-<div class="form"><label>Produit<select id="cp"></select></label><label>Quantité<input id="cq" type="number" min="1" step="1" value="1"></label><label>Date d’achat<input id="cd" type="date"></label><label>Prix total payé (€)<input id="ca" type="number" min="0"></label><label>Justificatif<select id="cf"><option value="1">Oui</option><option value="0">Non</option></select></label><button id="add">Ajouter l’achat</button></div>
-<div class="scroll"><table><thead><tr><th>Achat</th><th>Or fin</th><th>Années</th><th>Payé</th><th>Valeur</th><th>Impôt</th><th>Net</th><th></th></tr></thead><tbody id="lots"></tbody></table></div>
+  <h2>Comparatif des pièces et lingotins</h2>
+  <p class="note">Tarifs d’un seul négociant (Monnaies d’Or, Paris) relevés le <span id="dateTarifs"></span>. Les primes évoluent : vérifiez-les auprès du négociant avant d’acheter ou de vendre. Si le cours change, les prix sont estimés en proportion. Touchez un titre de colonne pour trier.</p>
+  <select id="type" class="filtre" aria-label="Type"><option value="">Pièces et lingots</option><option value="P">Pièces</option><option value="L">Lingots et lingotins</option></select>
+  <div class="scroll"><table><thead id="thComp"><tr><th>Produit</th><th>Or fin (g)</th><th>Achat</th><th>Rachat</th><th>Prime à l’achat</th><th>Écart achat-rachat</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="note">L’écart est la perte immédiate si vous revendez le jour même, hors impôts : plus il est faible, mieux c’est.</p>
+</section>
 
-<h2 id="zakat">Zakât sur mon or</h2>
-<p>La zakât est due sur l’or détenu depuis une année lunaire complète (hawl) lorsque le total atteint le nisab de 85 g d’or pur. Son montant est de 2,5 % de la valeur de l’or au cours du jour.</p>
-<div class="form"><label>Or fin de mon coffre (g)<input id="zc" readonly></label><label>Autre or pur détenu, hors coffre (g)<input id="zg" type="number" min="0" step="0.01"></label><label>Cours retenu (€/g)<input id="zp" readonly></label></div>
-<div class="res" id="zres" aria-live="polite"></div>
-<p class="note">Calcul sur la valeur de l’or fin au cours affiché en haut de page. Pour les bijoux et pour les cas particuliers, demandez l’avis d’un savant.</p>
+<!-- ===================== SIMULATEUR ===================== -->
+<section class="vue" id="simulateur" data-titre="Simulateur d’impôt" hidden>
+  <div class="intro"><span class="kicker">Fiscalité</span><h1>Simulateur d’impôt</h1>
+  <p>Taxe forfaitaire ou régime des plus-values : voyez ce qu’il vous reste après la vente.</p></div>
+  <div class="form">
+    <label>Produit<select id="prod"></select></label>
+    <label>Quantité<input id="qte" type="number" min="1" value="10"></label>
+    <label>Prix de revente total (€)<input id="vente" type="number" min="0"></label>
+    <label>Prix d’achat total, frais inclus (€)<input id="achat" type="number" min="0" value="4000"></label>
+    <label>Années complètes de détention<input id="ans" type="number" min="0" value="5"></label>
+    <label>Facture ou justificatif nominatif<select id="fac"><option value="1">Oui</option><option value="0">Non</option></select></label>
+  </div>
+  <p class="note" id="venteNote"></p>
+  <div class="res" id="res" aria-live="polite"></div>
 
-<h2 id="vendre">Quoi vendre en premier ?</h2>
-<label>Somme nette dont vous avez besoin (€)<input id="besoin" type="number" min="0"></label><div id="plan" aria-live="polite"></div>
-<h2 id="offres">Comparer les offres de rachat</h2>
-<p class="note">Saisissez le prix total proposé pour le lot du simulateur, et les frais retenus par le vendeur.</p>
-<div class="form" id="off"></div><div class="res" id="rank" aria-live="polite"></div>
+  <h2>Quand vendre ?</h2>
+  <p class="note">Deux choses comptent : le cours (ce que vous touchez) et la durée de possession (ce que l’impôt vous prend). Ces résultats reprennent les données du simulateur.</p>
+  <div class="res" id="seuil" aria-live="polite"></div>
 
-<h2 id="bijoux">Vendre des bijoux en or</h2>
-<p class="note">Les bijoux ne sont pas de l’or d’investissement : la taxe forfaitaire est de 6,5 % du prix de vente, et aucune taxe n’est due si le prix ne dépasse pas 5 000 €.</p>
-<div class="form"><label>Prix de vente (€)<input id="bv" type="number" min="0"></label><label>Prix d’achat (€)<input id="ba" type="number" min="0"></label><label>Années complètes de détention<input id="by" type="number" min="0" value="0"></label><label>Facture ou justificatif<select id="bf"><option value="0">Non</option><option value="1">Oui</option></select></label></div>
-<div class="res" id="bres" aria-live="polite"></div>
+  <h2>Net selon le cours et les années</h2>
+  <p class="note">Montant qu’il vous reste après impôt, avec le régime le plus favorable. En vert : vous récupérez au moins votre mise.</p>
+  <div class="scroll"><table><thead><tr><th>Cours de l’or</th><th>2 ans</th><th>5 ans</th><th>10 ans</th><th>16 ans</th><th>22 ans</th></tr></thead><tbody id="mat"></tbody></table></div>
 
-<h2 id="liste">Avant de vendre</h2><div id="check"></div>
-<h2 id="graph">Le cours sur 12 mois</h2><div class="scroll" style="padding:14px" id="chart">Chargement de l’historique…</div>
-<p class="note">Un point par mois : touchez ou survolez un point pour voir sa valeur. Source : projet libre fawazahmed0/currency-api, à titre indicatif.</p>
-<h2 id="donnees">Mes données</h2>
-<p>Tout est enregistré automatiquement sur cet appareil : coffre, simulateur, offres, zakât et checklist. Exportez un fichier pour le conserver ou changer d’appareil.</p>
-<p><button id="exp">Exporter mes données</button> <button id="eff">Tout effacer</button></p>
-<p><label>Importer un fichier exporté<input id="imp" type="file" accept=".json"></label></p>
+  <h2>Quel régime choisir avec une facture ?</h2>
+  <div class="scroll"><table><thead><tr><th>Possession</th><th>Plus-values plus avantageux si le prix de revente dépasse l’achat de moins de</th></tr></thead><tbody id="regimes"></tbody></table></div>
+  <p class="note">Au-delà du pourcentage indiqué, la taxe forfaitaire coûte moins cher. Personne ne peut prévoir le cours de l’or : ces tableaux montrent des hypothèses, pas des prévisions.</p>
+</section>
 
-<h2>Les impôts et taxes comparés</h2>
-<div class="scroll"><table><thead><tr><th>Régime</th><th>Taux</th><th>Calculé sur</th><th>Condition</th></tr></thead><tbody>
-<tr><td>Taxe forfaitaire</td><td>11,5 %<br><small>11 % + 0,5 % CRDS</small></td><td>Prix de vente</td><td>Aucune ; due même à perte</td></tr>
-<tr><td>Plus-values (option)</td><td>36,2 %<br><small>19 % + 17,2 % de prélèvements sociaux</small></td><td>Gain après abattement</td><td>Date et prix d’achat prouvés</td></tr>
-<tr><td>Bijoux</td><td>6,5 %<br><small>6 % + 0,5 % CRDS</small></td><td>Prix de vente</td><td>Rien à payer jusqu’à 5 000 €</td></tr>
-<tr><td>TVA à l’achat</td><td>0 %</td><td>Or d’investissement</td><td>Pièces et lingots éligibles</td></tr></tbody></table></div>
-<p>L’abattement sur la plus-value est de 5 % par an à partir de la 3<sup>e</sup> année : l’exonération est totale après 22 ans.</p>
-<p class="note">La hausse de la CSG de 2026 (prélèvements sociaux à 18,6 %) ne s’applique pas aux plus-values sur métaux précieux, qui restent à 17,2 %. Certaines pièces ayant cours légal peuvent relever d’un autre traitement. Ce site est informatif et ne remplace pas un conseil fiscal : vérifiez sur impots.gouv.fr avant de vendre.</p>
-<p><small>Sources : <a href="https://monnaiesdor.com/cours-or/">Monnaies d’Or</a>, <a href="https://orcompagnie.fr/fiscalite-or/">Or Compagnie (fiscalité)</a>, <a href="https://www.lingor.fr/fiscalite-vente-or-impot-taxe/">Lingor (fiscalité)</a>, <a href="https://cms.law/en/fra/news-information/revenus-du-patrimoine-et-revenus-de-placement-attention-a-la-hausse-de-la-csg">CMS (hausse de la CSG 2026)</a>.</small></p>
+<!-- ===================== COFFRE ===================== -->
+<section class="vue" id="coffre" data-titre="Mon coffre" hidden>
+  <div class="intro"><span class="kicker">Mes achats</span><h1>Mon coffre</h1>
+  <p>Vos achats restent uniquement sur cet appareil. Pensez à exporter une sauvegarde dans « Infos et données ».</p></div>
+  <div class="form"><label>Produit<select id="cp"></select></label><label>Quantité<input id="cq" type="number" min="1" step="1" value="1"></label><label>Date d’achat<input id="cd" type="date"></label><label>Prix total payé (€)<input id="ca" type="number" min="0"></label><label>Justificatif<select id="cf"><option value="1">Oui</option><option value="0">Non</option></select></label><button id="add" class="btn-or">Ajouter l’achat</button></div>
+  <div class="scroll" style="margin-top:16px"><table><thead><tr><th>Achat</th><th>Or fin</th><th>Années</th><th>Payé</th><th>Valeur</th><th>Impôt</th><th>Net</th><th></th></tr></thead><tbody id="lots"></tbody></table></div>
+
+  <h2>Quoi vendre en premier ?</h2>
+  <p class="note">Indiquez la somme nette dont vous avez besoin : le site choisit les lots les moins taxés.</p>
+  <div class="form"><label>Somme nette dont vous avez besoin (€)<input id="besoin" type="number" min="0"></label></div>
+  <div id="plan" aria-live="polite"></div>
+</section>
+
+<!-- ===================== ZAKÂT ===================== -->
+<section class="vue" id="zakat" data-titre="Zakât sur mon or" hidden>
+  <div class="intro"><span class="kicker">Zakât</span><h1>Zakât sur mon or</h1>
+  <p>La zakât est due sur l’or détenu depuis une année lunaire complète (hawl) lorsque le total atteint le nisab de 85 g d’or pur. Son montant est de 2,5 % de la valeur de l’or au cours du jour.</p></div>
+  <div class="form"><label>Or fin de mon coffre (g)<input id="zc" readonly></label><label>Autre or pur détenu, hors coffre (g)<input id="zg" type="number" min="0" step="0.01"></label><label>Cours retenu (€/g)<input id="zp" readonly></label></div>
+  <div class="res" id="zres" aria-live="polite"></div>
+  <p class="note" style="margin-top:14px">Calcul sur la valeur de l’or fin au cours affiché dans l’onglet « Cours ». Pour les bijoux et pour les cas particuliers, demandez l’avis d’un savant.</p>
+</section>
+
+<!-- ===================== VENDRE ===================== -->
+<section class="vue" id="offres" data-titre="Vendre" hidden>
+  <div class="intro"><span class="kicker">Le jour de la vente</span><h1>Vendre</h1>
+  <p>Comparez les offres de rachat et cochez les étapes à ne pas oublier.</p></div>
+  <h2 style="margin-top:0">Comparer les offres de rachat</h2>
+  <p class="note">Saisissez le prix total proposé pour le lot du simulateur, et les frais retenus par le vendeur.</p>
+  <div class="form" id="off"></div><div class="res" id="rank" aria-live="polite"></div>
+  <h2>Avant de vendre</h2>
+  <div id="check" class="check"></div>
+</section>
+
+<!-- ===================== BIJOUX ===================== -->
+<section class="vue" id="bijoux" data-titre="Vendre des bijoux" hidden>
+  <div class="intro"><span class="kicker">Bijoux</span><h1>Vendre des bijoux en or</h1>
+  <p>Les bijoux ne sont pas de l’or d’investissement : la taxe forfaitaire est de 6,5 % du prix de vente, et aucune taxe n’est due si le prix ne dépasse pas 5 000 €.</p></div>
+  <div class="form"><label>Prix de vente (€)<input id="bv" type="number" min="0"></label><label>Prix d’achat (€)<input id="ba" type="number" min="0"></label><label>Années complètes de détention<input id="by" type="number" min="0" value="0"></label><label>Facture ou justificatif<select id="bf"><option value="0">Non</option><option value="1">Oui</option></select></label></div>
+  <div class="res" id="bres" aria-live="polite"></div>
+</section>
+
+<!-- ===================== HISTORIQUE ===================== -->
+<section class="vue" id="marche" data-titre="Historique du cours" hidden>
+  <div class="intro"><span class="kicker">Marché</span><h1>Le cours sur 12 mois</h1>
+  <p>Un point par mois : touchez ou survolez un point pour voir sa valeur.</p></div>
+  <div class="scroll" id="chart">Chargement de l’historique…</div>
+  <p class="note">Source : projet libre fawazahmed0/currency-api, à titre indicatif.</p>
+</section>
+
+<!-- ===================== INFOS ===================== -->
+<section class="vue" id="infos" data-titre="Infos et données" hidden>
+  <div class="intro"><span class="kicker">À savoir</span><h1>Infos et données</h1></div>
+  <div class="grille2">
+    <div class="carte">
+      <h3>Mes données</h3>
+      <p class="note">Tout est enregistré automatiquement sur cet appareil : coffre, simulateur, offres, zakât et checklist. Exportez un fichier pour le conserver ou changer d’appareil.</p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px"><button id="exp" class="btn-or">Exporter mes données</button> <button id="eff" class="btn-danger">Tout effacer</button></p>
+      <label>Importer un fichier exporté<input id="imp" type="file" accept=".json"></label>
+    </div>
+    <div class="carte">
+      <h3>L’abattement pour durée de détention</h3>
+      <p>Au régime des plus-values, l’abattement est de 5 % par an à partir de la 3<sup>e</sup> année : l’exonération est totale après 22 ans.</p>
+      <p class="note">La hausse de la CSG de 2026 (prélèvements sociaux à 18,6 %) ne s’applique pas aux plus-values sur métaux précieux, qui restent à 17,2 %.</p>
+    </div>
+  </div>
+  <h2>Les impôts et taxes comparés</h2>
+  <div class="scroll"><table><thead><tr><th>Régime</th><th>Taux</th><th>Calculé sur</th><th>Condition</th></tr></thead><tbody>
+  <tr><td>Taxe forfaitaire</td><td>11,5 %<br><small>11 % + 0,5 % CRDS</small></td><td>Prix de vente</td><td>Aucune ; due même à perte</td></tr>
+  <tr><td>Plus-values (option)</td><td>36,2 %<br><small>19 % + 17,2 % de prélèvements sociaux</small></td><td>Gain après abattement</td><td>Date et prix d’achat prouvés</td></tr>
+  <tr><td>Bijoux</td><td>6,5 %<br><small>6 % + 0,5 % CRDS</small></td><td>Prix de vente</td><td>Rien à payer jusqu’à 5 000 €</td></tr>
+  <tr><td>TVA à l’achat</td><td>0 %</td><td>Or d’investissement</td><td>Pièces et lingots éligibles</td></tr></tbody></table></div>
+  <div class="pied">
+    <p>Certaines pièces ayant cours légal peuvent relever d’un autre traitement. Ce site est informatif et ne remplace pas un conseil fiscal : vérifiez sur impots.gouv.fr avant de vendre.</p>
+    <p>Sources : <a href="https://monnaiesdor.com/cours-or/">Monnaies d’Or</a>, <a href="https://orcompagnie.fr/fiscalite-or/">Or Compagnie (fiscalité)</a>, <a href="https://www.lingor.fr/fiscalite-vente-or-impot-taxe/">Lingor (fiscalité)</a>, <a href="https://cms.law/en/fra/news-information/revenus-du-patrimoine-et-revenus-de-placement-attention-a-la-hausse-de-la-csg">CMS (hausse de la CSG 2026)</a>.</p>
+  </div>
+</section>
+
 </main>
 <script>
 /* ---------- Paramètres : à mettre à jour ici seulement ---------- */
@@ -136,6 +182,7 @@ const abat=y=>Math.min(100,Math.max(0,(entier(y)-2)*5))/100;
 const impotTMP=v=>v*TAUX_TMP;
 const impotPV=(v,a,y)=>Math.max(0,v-a)*(1-abat(y))*TAUX_PV;
 const taxe=(v,a,y,f)=>f?Math.min(impotTMP(v),impotPV(v,a,y)):impotTMP(v);
+const carte=(t,v,tax,best,info)=>`<div class="${best?"best":""}">${t}<strong>${eur(v-tax)}</strong>net pour vous<br>Impôt : ${eur(tax)}<br><small>${info}</small>${best?"<br><em>Le plus avantageux</em>":""}</div>`;
 
 /* ---------- Cours ---------- */
 let manuel=false;
@@ -144,7 +191,8 @@ const spot=()=>+$("spot").value>0?+$("spot").value:REF;
 /* ---------- Comparatif ---------- */
 let col=5,dir=1;
 function rows(){const k=spot()/REF;return D.map(d=>[d[0],d[2],d[3]*k,d[4]*k,(d[3]/(d[2]*REF)-1)*100,(1-d[4]/d[3])*100,d[1]])}
-function table(){$("spotTxt").textContent=eur(spot());const t=$("type").value;
+function table(){const s=spot();$("spotTxt").textContent=eur(s);$("spotPill").textContent=eur(s)+"/g";$("kOnce").textContent=eur(s*ONCE);$("kNisab").textContent=eur(s*NISAB);
+const t=$("type").value;
 $("thComp").querySelectorAll("th").forEach((th,i)=>th.setAttribute("aria-sort",i==col?(dir>0?"ascending":"descending"):"none"));
 $("tb").innerHTML=rows().filter(r=>!t||r[6]==t).sort((a,b)=>(col?a[col]-b[col]:a[0].localeCompare(b[0]))*dir).map(r=>`<tr><td>${r[0]}</td><td>${r[1].toLocaleString("fr-FR")}</td><td>${eur(r[2])}</td><td>${eur(r[3])}</td><td>${pc(r[4])}</td><td>${pc(r[5])}</td></tr>`).join("")}
 $("thComp").querySelectorAll("th").forEach((th,i)=>{th.innerHTML=`<button type="button" class="tri">${th.textContent}</button>`;th.firstChild.onclick=()=>{dir=i==col?-dir:1;col=i;table()}});
@@ -156,14 +204,13 @@ function fill(){$("vente").value=(rows()[$("prod").value][3]*(+$("qte").value||0
 function calc(){quand();if(window.pret)coffre();const v=+$("vente").value||0,a=+$("achat").value||0,n=entier($("ans").value),f=$("fac").value=="1";
 const tf=impotTMP(v),pv=impotPV(v,a,n),win=f&&pv<tf;
 $("venteNote").textContent=venteManuelle?"Prix de revente saisi à la main : il ne suit plus le cours. Changez le produit ou la quantité pour revenir au prix estimé.":"Prix de revente estimé d’après le prix de rachat du négociant et le cours affiché.";
-const card=(t,tax,best,info)=>`<div class="${best?"best":""}">${t}<strong>${eur(v-tax)}</strong>net pour vous<br>Impôt : ${eur(tax)}<br><small>${info}</small>${best?"<br><em>Le plus avantageux</em>":""}</div>`;
-$("res").innerHTML=card("Taxe forfaitaire",tf,!win,"11,5 % du prix de vente")+(f?card("Plus-values",pv,win,"Abattement : "+Math.round(abat(n)*100)+" %"):"<div>Plus-values<br><small>Indisponible sans justificatif.</small></div>")}
+$("res").innerHTML=carte("Taxe forfaitaire",v,tf,!win,"11,5 % du prix de vente")+(f?carte("Plus-values",v,pv,win,"Abattement : "+Math.round(abat(n)*100)+" %"):"<div>Plus-values<strong>—</strong><small>Indisponible sans justificatif.</small></div>")}
 function quand(){const i=$("prod").value,q=+$("qte").value||0,a=+$("achat").value||0,n=entier($("ans").value),f=$("fac").value=="1",u=D[i][4]*q/REF,p=spot();
 if(!u||!a){$("seuil").innerHTML="<div>Saisissez une quantité et un prix d’achat dans le simulateur.</div>";$("mat").innerHTML="";return}
 const need=a/u/(f?1:1-TAUX_TMP),gap=(need/p-1)*100,now=u*p-taxe(u*p,a,n,f);
 const next=!f?"Sans justificatif, attendre ne réduit pas l’impôt : seul le cours compte.":n>=22?"Vous êtes exonéré au régime des plus-values.":"À cours égal, attendre jusqu’à 22 ans vous ferait gagner "+eur(u*p-now)+" (impôt actuel).";
-$("seuil").innerHTML=`<div>Cours pour récupérer votre mise<strong>${eur(need)}/g</strong>${gap>0?"Il manque une hausse de "+pc(gap):"Seuil déjà atteint (marge de "+pc(-gap)+")"}</div><div>Si vous vendez maintenant<strong>${eur(now)}</strong>${now>=a?"Gain net : "+eur(now-a):"Perte nette : "+eur(a-now)}</div><div>Faut-il attendre ?<br>${next}</div>`;
-$("mat").innerHTML=[-20,-10,0,10,25,50].map(d=>{const c=p*(1+d/100),v=u*c;return`<tr><td>${d>0?"+":""}${d} % (${Math.round(c)} €/g)</td>${[2,5,10,16,22].map(y=>{const net=v-taxe(v,a,y,f);return`<td style="${net>=a?"color:var(--good);font-weight:700":""}">${Math.round(net).toLocaleString("fr-FR")} €</td>`}).join("")}</tr>`}).join("")}
+$("seuil").innerHTML=`<div>Cours pour récupérer votre mise<strong>${eur(need)}/g</strong>${gap>0?"Il manque une hausse de "+pc(gap):"Seuil déjà atteint (marge de "+pc(-gap)+")"}</div><div class="${now>=a?"best":""}">Si vous vendez maintenant<strong>${eur(now)}</strong>${now>=a?"Gain net : "+eur(now-a):"Perte nette : "+eur(a-now)}</div><div>Faut-il attendre ?<br>${next}</div>`;
+$("mat").innerHTML=[-20,-10,0,10,25,50].map(d=>{const c=p*(1+d/100),v=u*c;return`<tr><td>${d>0?"+":""}${d} % (${Math.round(c)} €/g)</td>${[2,5,10,16,22].map(y=>{const net=v-taxe(v,a,y,f);return`<td class="${net>=a?"ok":""}">${Math.round(net).toLocaleString("fr-FR")} €</td>`}).join("")}</tr>`}).join("")}
 
 /* Tableau des seuils, calculé à partir des taux */
 $("regimes").innerHTML=[[2,"0 à 2 ans"],[5,"5 ans"],[10,"10 ans"],[12,"12 ans"],[15,"15 ans"]].map(([y,l])=>{const k=(1-abat(y))*TAUX_PV;return`<tr><td>${l}</td><td>${k>TAUX_TMP?Math.floor((k/(k-TAUX_TMP)-1)*100)+" %":"toujours"}</td></tr>`}).join("")
@@ -195,7 +242,7 @@ let lots=valid(load("lots",[]));
 const years=d=>{const a=new Date(d+"T12:00:00"),n=new Date();let y=n.getFullYear()-a.getFullYear();if(n.getMonth()<a.getMonth()||n.getMonth()==a.getMonth()&&n.getDate()<a.getDate())y--;return Math.max(0,y)};
 const dateFr=d=>new Date(d+"T12:00:00").toLocaleDateString("fr-FR");
 $("cd").max=aujourdhui();
-function coffre(){let V=0,T=0,A=0,G=0;$("lots").innerHTML=lots.map((x,i)=>{const y=years(x.d),v=D[x.p][4]*x.q*spot()/REF,t=taxe(v,+x.a,y,x.f),g=D[x.p][2]*x.q;V+=v;T+=t;A+=+x.a;G+=g;return`<tr><td>${+x.q} × ${D[x.p][0]}<br><small>${dateFr(x.d)}</small></td><td>${gr(g)}</td><td>${y}</td><td>${eur(+x.a)}</td><td>${eur(v)}</td><td>${eur(t)}</td><td>${eur(v-t)}</td><td><button data-i="${i}">Supprimer</button></td></tr>`}).join("")+(lots.length?`<tr><th>Total</th><th>${gr(G)}</th><th></th><th>${eur(A)}</th><th>${eur(V)}</th><th>${eur(T)}</th><th>${eur(V-T)}</th><th></th></tr>`:'<tr><td colspan="8">Aucun achat : ajoutez le premier ci-dessus.</td></tr>');zakat(G);plan()}
+function coffre(){let V=0,T=0,A=0,G=0;$("lots").innerHTML=lots.map((x,i)=>{const y=years(x.d),v=D[x.p][4]*x.q*spot()/REF,t=taxe(v,+x.a,y,x.f),g=D[x.p][2]*x.q;V+=v;T+=t;A+=+x.a;G+=g;return`<tr><td>${+x.q} × ${D[x.p][0]}<br><small>${dateFr(x.d)}</small></td><td>${gr(g)}</td><td>${y}</td><td>${eur(+x.a)}</td><td>${eur(v)}</td><td>${eur(t)}</td><td>${eur(v-t)}</td><td><button class="btn-danger" data-i="${i}">Supprimer</button></td></tr>`}).join("")+(lots.length?`<tr class="total"><th>Total</th><th>${gr(G)}</th><th></th><th>${eur(A)}</th><th>${eur(V)}</th><th>${eur(T)}</th><th>${eur(V-T)}</th><th></th></tr>`:'<tr><td colspan="8">Aucun achat : ajoutez le premier ci-dessus.</td></tr>');zakat(G);plan()}
 
 /* ---------- Zakât ---------- */
 function zakat(G){$("zc").value=gr(G);$("zp").value=eur(spot());const tot=G+(+$("zg").value||0),val=tot*spot();
@@ -225,31 +272,41 @@ function bijoux(){const v=+$("bv").value||0,a=+$("ba").value||0,y=entier($("by")
 if(!v){$("bres").innerHTML="<div>Saisissez le prix de vente.</div>";return}
 if(v<=SEUIL_BIJOUX){$("bres").innerHTML=`<div class="best">Aucune taxe<strong>${eur(v)}</strong>net pour vous<br><small>Vente de ${SEUIL_BIJOUX.toLocaleString("fr-FR")} € ou moins : exonérée.</small></div>`;return}
 const tf=v*TAUX_BIJOUX,pv=impotPV(v,a,y),win=f&&pv<tf;
-const card=(t,tax,best,info)=>`<div class="${best?"best":""}">${t}<strong>${eur(v-tax)}</strong>net pour vous<br>Impôt : ${eur(tax)}<br><small>${info}</small>${best?"<br><em>Le plus avantageux</em>":""}</div>`;
-$("bres").innerHTML=card("Taxe forfaitaire",tf,!win,"6,5 % du prix de vente")+(f?card("Plus-values",pv,win,"Abattement : "+Math.round(abat(y)*100)+" %"):"<div>Plus-values<br><small>Indisponible sans justificatif.</small></div>")}
+$("bres").innerHTML=carte("Taxe forfaitaire",v,tf,!win,"6,5 % du prix de vente")+(f?carte("Plus-values",v,pv,win,"Abattement : "+Math.round(abat(y)*100)+" %"):"<div>Plus-values<strong>—</strong><small>Indisponible sans justificatif.</small></div>")}
 ["bv","ba","by","bf"].forEach(i=>$(i).oninput=bijoux);
 
 /* ---------- Checklist ---------- */
 const C=["Retrouver la facture ou le justificatif nominatif","Laisser les pièces et lingots dans leur sachet scellé, sans les nettoyer","Demander au moins deux ou trois offres, frais compris","Préparer une pièce d’identité et un RIB","Exiger un paiement traçable (virement ou chèque)","Vérifier qui déclare et paie la taxe, et garder le bordereau"];
-let done=load("check",[]);$("check").innerHTML=C.map((c,i)=>`<p><label style="display:flex;gap:10px"><input type="checkbox" data-i="${i}" ${done[i]?"checked":""}>${c}</label></p>`).join("");
+let done=load("check",[]);$("check").innerHTML=C.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${done[i]?"checked":""}>${c}</label>`).join("");
 $("check").onchange=e=>{done[e.target.dataset.i]=e.target.checked;save("check",done)};
 
-/* ---------- Graphique ---------- */
+/* ---------- Graphique (chargé à la première ouverture de l'onglet) ---------- */
+let histoFait=false;
 async function histo(){const n=new Date(),dates=[...Array(12)].map((_,i)=>new Date(Date.UTC(n.getFullYear(),n.getMonth()-11+i,1)).toISOString().slice(0,10));
 const pts=(await Promise.all(dates.map(async d=>{try{const j=await(await fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${d}/v1/currencies/xau.json`)).json(),p=j.xau.eur/ONCE;return p>20&&p<1000?{d,p}:null}catch(e){return null}}))).filter(Boolean);
-if(pts.length<2){$("chart").textContent="Historique indisponible pour le moment.";return}
+if(pts.length<2){$("chart").textContent="Historique indisponible pour le moment.";histoFait=false;return}
 const lo=Math.min(...pts.map(o=>o.p)),hi=Math.max(...pts.map(o=>o.p)),L=70,R=590,X=i=>L+i*(R-L)/(pts.length-1),Y=p=>180-(p-lo)/(hi-lo||1)*150,m=d=>new Date(d).toLocaleDateString("fr-FR",{month:"short",year:"2-digit"});
-const grille=[lo,(lo+hi)/2,hi].map(v=>`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity=".15"/><text x="${L-6}" y="${Y(v)+5}" text-anchor="end">${Math.round(v)} €</text>`).join("");
-const points=pts.map((o,i)=>`<circle cx="${X(i)}" cy="${Y(o.p)}" r="6" fill="#d9a62e"><title>${m(o.d)} : ${eur(o.p)}/g</title></circle>`).join("");
-$("chart").innerHTML=`<svg viewBox="0 0 600 215" width="100%" role="img" aria-label="Cours de l’or sur 12 mois, de ${eur(pts[0].p)} à ${eur(pts.at(-1).p)} par gramme" fill="currentColor" font-size="13">${grille}<polyline fill="none" stroke="#d9a62e" stroke-width="3" points="${pts.map((o,i)=>X(i)+","+Y(o.p)).join(" ")}"/>${points}<text x="${L}" y="210">${m(pts[0].d)}</text><text x="${R}" y="210" text-anchor="end">${m(pts.at(-1).d)}</text></svg>`}
+const grille=[lo,(lo+hi)/2,hi].map(v=>`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity=".15"/><text x="${L-8}" y="${Y(v)+5}" text-anchor="end">${Math.round(v)} €</text>`).join("");
+const aire=`${X(0)},190 `+pts.map((o,i)=>X(i)+","+Y(o.p)).join(" ")+` ${X(pts.length-1)},190`;
+const points=pts.map((o,i)=>`<circle cx="${X(i)}" cy="${Y(o.p)}" r="6" fill="#d9a62e" stroke="var(--card)" stroke-width="2"><title>${m(o.d)} : ${eur(o.p)}/g</title></circle>`).join("");
+$("chart").innerHTML=`<svg viewBox="0 0 600 215" width="100%" role="img" aria-label="Cours de l’or sur 12 mois, de ${eur(pts[0].p)} à ${eur(pts.at(-1).p)} par gramme" fill="currentColor" font-size="13"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a62e" stop-opacity=".35"/><stop offset="1" stop-color="#d9a62e" stop-opacity="0"/></linearGradient></defs>${grille}<polygon points="${aire}" fill="url(#dg)"/><polyline fill="none" stroke="#d9a62e" stroke-width="3" stroke-linejoin="round" points="${pts.map((o,i)=>X(i)+","+Y(o.p)).join(" ")}"/>${points}<text x="${L}" y="210">${m(pts[0].d)}</text><text x="${R}" y="210" text-anchor="end">${m(pts.at(-1).d)}</text></svg>`}
+
+/* ---------- Onglets : un écran par rubrique ---------- */
+const VUES=[...document.querySelectorAll(".vue")],ANCIENS={simu:"simulateur",vendre:"coffre",liste:"offres",graph:"marche",donnees:"infos"};
+function ouvrir(){let id=location.hash.slice(1);id=ANCIENS[id]||id;if(!VUES.some(v=>v.id==id))id="cours";
+VUES.forEach(v=>v.hidden=v.id!=id);
+document.querySelectorAll(".onglets a").forEach(a=>{const on=a.hash=="#"+id;a.classList.toggle("actif",on);if(on){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"center"})}else a.removeAttribute("aria-current")});
+const v=$(id);document.title=v.dataset.titre+" · Revendre son or";window.scrollTo(0,0);
+if(id=="marche"&&!histoFait){histoFait=true;histo()}}
+addEventListener("hashchange",ouvrir);
 
 /* ---------- Données ---------- */
 const IDS=["prod","qte","vente","achat","ans","fac","besoin","zg","bv","ba","by","bf",...[0,1,2].flatMap(i=>["on"+i,"op"+i,"of"+i])];
 const champs=()=>({...Object.fromEntries(IDS.map(i=>[i,$(i).value])),venteManuelle:venteManuelle?"1":""});
 function remettre(c){if(!c)return;IDS.forEach(i=>{if(typeof c[i]=="string")$(i).value=c[i]});venteManuelle=c.venteManuelle==="1";venteManuelle?calc():fill();offres();bijoux()}
-window.pret=true;coffre();bijoux();histo();
+window.pret=true;coffre();bijoux();
 remettre(load("champs",null));
-live(false);
+ouvrir();live(false);
 const garder=()=>save("champs",champs());document.addEventListener("input",garder);document.addEventListener("change",garder);
 $("exp").onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({lots,check:done,champs:champs()},null,1)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="mon-or-"+new Date().toISOString().slice(0,10)+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $("imp").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text()),l=Array.isArray(j)?j:j.lots;if(!Array.isArray(l))throw 0;

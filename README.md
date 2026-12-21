@@ -13,9 +13,9 @@ Toutes les données restent sur l'appareil (stockage local), avec export et impo
 
 ## Mettre à jour
 
-Les taux et les tarifs du négociant sont regroupés en haut du script de `index.html` (`TAUX_TMP`, `TAUX_PV`, `DATE_TARIFS`, tableau `D`…). Le tableau « Quel régime choisir » se recalcule tout seul.
+La mise en forme est dans `style.css`. Les taux et les tarifs du négociant sont regroupés en haut du script de `index.html` (`TAUX_TMP`, `TAUX_PV`, `DATE_TARIFS`, tableau `D`…). Le tableau « Quel régime choisir » se recalcule tout seul.
 
-Après une modification, changez le nom du cache dans `sw.js` (`or-v2` → `or-v3`) pour que les appareils déjà installés récupèrent la nouvelle version.
+Après une modification, changez le nom du cache dans `sw.js` (`or-v3` → `or-v4`) pour que les appareils déjà installés récupèrent la nouvelle version.
 
 ## Avertissement
 
